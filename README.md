@@ -75,3 +75,4 @@ If `gh` is not installed or auth is missing, scripts skip PR creation gracefully
 - Database layer is SQLAlchemy-ready and configured for PostgreSQL via `DATABASE_URL`.
 - Frontend scaffold now includes routed pages and API stubs under `frontend/src/pages/` and `frontend/src/lib/api.ts`.
 ### working on learning github
+### working on learning github
