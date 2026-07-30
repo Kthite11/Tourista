@@ -1,0 +1,42 @@
+version: '3.9'
+services:
+    backend:
+        build:
+            context: .
+            dockerfile: deployment/backend.Dockerfile
+        ports:
+            - "8000:8000"
+        environment:
+            - DATABASE_URL=postgresql://tourista:tourista@db:5432/tourista
+            - REDIS_URL=redis://redis:6379/0
+        depends_on:
+            - db
+            - redis
+
+    frontend:
+        build:
+            context: .
+            dockerfile: deployment/frontend.Dockerfile
+        ports:
+            - "3000:3000"
+        depends_on:
+            - backend
+
+    db:
+        image: postgres:16
+        environment:
+            - POSTGRES_USER=tourista
+            - POSTGRES_PASSWORD=tourista
+            - POSTGRES_DB=tourista
+        ports:
+            - "5432:5432"
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+
+    redis:
+        image: redis:7-alpine
+        ports:
+            - "6379:6379"
+
+volumes:
+    postgres_data:
